@@ -22,6 +22,13 @@ class XmlToArray extends TestCase
     }
 
     /** @test */
+    public function empty_xml_returns_an_empty_array()
+    {
+        $this->assertSame([], xml_to_array(''));
+        $this->assertSame([], xml_to_array('', true));
+    }
+
+    /** @test */
     public function xml_can_convert_to_array()
     {
         $this->assertEquals(xml_to_array($this->testXml), $this->testArray);
