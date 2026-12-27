@@ -19,6 +19,10 @@ class XmlToArray
      */
     public static function convert($xml, $outputRoot = false)
     {
+        if ($xml === '') {
+            return [];
+        }
+
         $array = self::xmlStringToArray($xml);
         if (!$outputRoot && array_key_exists('@root', $array)) {
             unset($array['@root']);
